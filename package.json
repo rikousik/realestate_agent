@@ -1,0 +1,43 @@
+{
+  "name": "squadhead",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web \"bun run dev:api\" \"bun run dev:web\"",
+    "remote": "concurrently -n api,web \"bun run remote:api\" \"bun run dev:web\"",
+    "dev:api": "cd packages/api && bun run dev",
+    "dev:web": "cd packages/web && bun run dev",
+    "remote:api": "cd packages/api && bun run remote",
+    "deploy:all": "concurrently -n api,web \"bun run deploy:api\" \"bun run deploy:web\"",
+    "deploy:api": "cd packages/api && bun run deploy",
+    "deploy:web": "cd packages/web && bun run deploy",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "check": "biome check --write .",
+    "setup-env": "bun run scripts/setup-env.ts",
+    "generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "studio": "drizzle-kit studio",
+    "migrate": "cd packages/api && wrangler d1 migrations apply squadhead && cd ../../ && bun fix-db",
+    "migrate:prod": "cd packages/api && wrangler d1 migrations apply squadhead --remote",
+    "cf-typegen": "wrangler types -c env/wrangler.jsonc --env-interface CloudflareEnv env/env.d.ts"
+  },
+  "dependencies": {
+    "@better-auth/cli": "^1.2.12",
+    "@types/node": "^24.0.8",
+    "dotenv-cli": "^8.0.0",
+    "drizzle-orm": "^0.44.2",
+    "drizzle-zod": "^0.8.2",
+    "zod": "^3.25.67"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.0.6",
+    "concurrently": "^9.2.0",
+    "drizzle-kit": "^0.31.4",
+    "install": "^0.13.0",
+    "typescript": "^5.8.3",
+    "wrangler": "^4.22.0"
+  }
+}

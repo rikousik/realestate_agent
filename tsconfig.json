@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "esnext", // Changed from NodeNext
+    "moduleResolution": "bundler",
+    "esModuleInterop": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "preserve",
+    "types": ["./env/env.d.ts", "node"],
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+    "incremental": true
+  },
+  "exclude": ["node_modules"]
+}

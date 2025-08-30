@@ -1,0 +1,32 @@
+{
+  "name": "squadhead",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-05-08",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  },
+  "vars": {
+    "BETTER_AUTH_COOKIES_DOMAIN": "squadhead.com",
+    "BETTER_AUTH_COOKIES_PREFIX": "squadhead",
+    "BETTER_AUTH_URL": "https://server.squadhead.com",
+    "RESEND_FROM_EMAIL": "noreply@squadhead.com",
+    "ENV": "production"
+  },
+  "hyperdrive": [
+    {
+      "binding": "SQUADHEAD_HYPERDRIVE",
+      "id": "xx-xx-xx",
+      "localConnectionString": "xx-xx-xx"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "SQUADHEAD_KV",
+      "id": "xx-xx-xx"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "squadhead-shared",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "auth:generate": "npx @better-auth/cli@latest generate --output ./src/lib/auth-schema.ts --config ./better-auth.config.ts"
+  },
+  "dependencies": {
+    "better-auth": "^1.2.12",
+    "drizzle-orm": "^0.44.2",
+    "postgres": "^3.4.5",
+    "resend": "^4.6.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}

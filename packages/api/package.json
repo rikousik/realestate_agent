@@ -1,0 +1,24 @@
+{
+  "name": "squadhead-server",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "remote": "wrangler dev --remote",
+    "deploy": "wrangler deploy",
+    "lint": "biome lint src --ext .ts",
+    "auth:generate": "npx @better-auth/cli@latest generate --output ./src/db/schema/auth/auth-schema.ts --config ./better-auth.config.ts"
+  },
+  "dependencies": {
+    "squadhead-shared": "workspace:*",
+    "@hono/trpc-server": "^0.4.0",
+    "@trpc/server": "^11.4.3",
+    "dotenv": "^17.0.0",
+    "hono": "^4.8.3",
+    "resend": "^4.6.0"
+  },
+  "devDependencies": {
+    "install": "^0.13.0",
+    "typescript": "^5.0.0"
+  }
+}
