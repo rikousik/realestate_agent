@@ -1,5 +1,5 @@
 {
-  "name": "squadhead-web",
+  "name": "ai-realestate-agent-web",
   "main": ".open-next/worker.js",
   "compatibility_date": "2025-05-08",
   "compatibility_flags": [
@@ -16,19 +16,6 @@
     "RESEND_FROM_EMAIL": "noreply@squadhead.com",
     "ENV": "production"
   },
-  "hyperdrive": [
-    {
-      "binding": "SQUADHEAD_HYPERDRIVE",
-      "id": "xx-xx-xx",
-      "localConnectionString": "xx-xx-xx"
-    }
-  ],
-  "kv_namespaces": [
-    {
-      "binding": "SQUADHEAD_KV",
-      "id": "xx-xx-xx"
-    }
-  ],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"

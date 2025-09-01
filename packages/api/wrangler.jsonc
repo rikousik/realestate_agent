@@ -1,5 +1,5 @@
 {
-  "name": "squadhead-server",
+  "name": "ai-realestate-agent-server",
   "main": "src/index.ts",
   "compatibility_date": "2025-05-08",
   "compatibility_flags": [
@@ -15,18 +15,5 @@
     "BETTER_AUTH_URL": "https://server.squadhead.com",
     "RESEND_FROM_EMAIL": "noreply@squadhead.com",
     "ENV": "production"
-  },
-  "hyperdrive": [
-    {
-      "binding": "SQUADHEAD_HYPERDRIVE",
-      "id": "xx-xx-xx",
-      "localConnectionString": "xx-xx-xx"
-    }
-  ],
-  "kv_namespaces": [
-    {
-      "binding": "SQUADHEAD_KV",
-      "id": "xx-xx-xx"
-    }
-  ]
+  }
 }
