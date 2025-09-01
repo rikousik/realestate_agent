@@ -1,5 +1,5 @@
 {
-  "name": "squadhead",
+  "name": "ai-realestate-agent",
   "main": "src/index.ts",
   "compatibility_date": "2025-05-08",
   "compatibility_flags": [

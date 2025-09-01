@@ -55,12 +55,14 @@ try {
     nameExt,
     main,
     additionalFields,
+    excludeFields,
   }: {
     targetPath: string;
     templatePath: string;
     nameExt?: string;
     main: string;
     additionalFields?: Record<string, unknown>;
+    excludeFields?: string[];
   }) => {
     if (fs.existsSync(templatePath)) {
       console.log(`Creating/updating ${targetPath} from template file...`);
@@ -100,6 +102,16 @@ try {
         if (additionalFields && Object.keys(additionalFields).length > 0) {
           console.log(`Adding additional fields to ${targetPath}:`, additionalFields);
           Object.assign(jsonContent, additionalFields);
+        }
+
+        // Exclude specified fields
+        if (excludeFields && excludeFields.length > 0) {
+          console.log(`Excluding fields from ${targetPath}:`, excludeFields);
+          excludeFields.forEach((field) => {
+            if (field in jsonContent) {
+              delete jsonContent[field];
+            }
+          });
         }
 
         // Write the updated content to target file
@@ -155,6 +167,51 @@ try {
     }
   };
 
+  const updateEnvType = (envTypesPath: string) => {
+    try {
+      if (!fs.existsSync(envTypesPath)) {
+        console.log(`${envTypesPath} not found, skipping type updates.`);
+        return false;
+      }
+
+      console.log('Updating CHAT_STATE and LOG_QUEUE types in env.d.ts...');
+      let content = fs.readFileSync(envTypesPath, 'utf-8');
+      let hasUpdates = false;
+
+      // Replace the generic DurableObjectNamespace with the typed version for CHAT_STATE
+      const chatStatePattern = /CHAT_STATE:\s*DurableObjectNamespace(?!<)/g;
+      const chatStateReplacement = 'CHAT_STATE: DurableObjectNamespace<import("helloshop-server/src/api/durable.objects/chat.state").ChatState>';
+
+      if (chatStatePattern.test(content)) {
+        content = content.replace(chatStatePattern, chatStateReplacement);
+        console.log('✅ Updated CHAT_STATE type to include ChatState import');
+        hasUpdates = true;
+      }
+
+      // Replace the generic Queue with the typed version for LOG_QUEUE
+      const logQueuePattern = /LOG_QUEUE:\s*Queue(?!<)/g;
+      const logQueueReplacement = 'LOG_QUEUE: Queue<import("helloshop-server/src/core/cf-queue").HelloShopLog>';
+
+      if (logQueuePattern.test(content)) {
+        content = content.replace(logQueuePattern, logQueueReplacement);
+        console.log('✅ Updated LOG_QUEUE type to include HelloShopLog import');
+        hasUpdates = true;
+      }
+
+      if (hasUpdates) {
+        fs.writeFileSync(envTypesPath, content);
+        console.log('✅ All type updates completed successfully');
+      } else {
+        console.log('All types already appear to be correctly typed or not found');
+      }
+
+      return true;
+    } catch (error) {
+      console.error('Error updating types:', error);
+      return false;
+    }
+  };
+
   const webEnvCopied = copyEnvFile(webEnvPath, devVarsTemplatePath);
   const webDevVarsCopied = copyEnvFile(webDevVarsPath, devVarsTemplatePath);
   const webEnvProdCopied = copyEnvFile(webEnvProdPath, envTemplatePath);
@@ -169,6 +226,7 @@ try {
         binding: 'ASSETS',
       },
     },
+    excludeFields: ['queues', 'durable_objects', 'migrations']
   });
   const apiEnvCopied = copyEnvFile(apiEnvPath, devVarsTemplatePath);
   const apiWranglerCopied = copyWranglerFile({
@@ -179,7 +237,6 @@ try {
   });
 
   const sharedEnvCopied = copyEnvFile(sharedEnvPath, devVarsTemplatePath);
-  const generatedEnvTypes = await runBunScript('cf-typegen');
   const webPackageUpdated = updatePackageName({
     templatePath: wranglerTemplatePath,
     packagePath: webPackagePath,
@@ -195,7 +252,12 @@ try {
     templatePath: wranglerTemplatePath,
     packagePath: rootPackagePath,
   });
-
+  const generatedEnvTypes = await runBunScript('cf-typegen');
+  
+  // Update CHAT_STATE type after generating env types
+  const envTypesPath = path.join(process.cwd(), 'env/env.d.ts');
+  const updatedChatStateType = updateEnvType(envTypesPath);
+  
   if (
     webEnvCopied &&
     webDevVarsCopied &&
@@ -205,6 +267,7 @@ try {
     apiWranglerCopied &&
     sharedEnvCopied &&
     generatedEnvTypes &&
+    updatedChatStateType &&
     webPackageUpdated &&
     apiPackageUpdated &&
     rootPackageUpdated

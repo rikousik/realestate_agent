@@ -3,22 +3,25 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "wrangler dev",
+    "dev": "wrangler dev --x-remote-bindings",
     "remote": "wrangler dev --remote",
     "deploy": "wrangler deploy",
     "lint": "biome lint src --ext .ts",
-    "auth:generate": "npx @better-auth/cli@latest generate --output ./src/db/schema/auth/auth-schema.ts --config ./better-auth.config.ts"
+    "auth:generate": "npx @better-auth/cli@latest generate --output ./src/db/schema/auth/auth-schema.ts --config ./better-auth.config.ts",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv ./env.d.ts"
   },
   "dependencies": {
-    "squadhead-shared": "workspace:*",
     "@hono/trpc-server": "^0.4.0",
+    "@hono/zod-validator": "^0.7.2",
     "@trpc/server": "^11.4.3",
-    "dotenv": "^17.0.0",
-    "hono": "^4.8.3",
-    "resend": "^4.6.0"
+    "dotenv": "^17.2.1",
+    "hono": "^4.8.10",
+    "openai": "^5.11.0",
+    "resend": "^4.7.0",
+    "squadhead-shared": "workspace:*"
   },
   "devDependencies": {
     "install": "^0.13.0",
-    "typescript": "^5.0.0"
+    "typescript": "^5.8.3"
   }
 }
